@@ -88,6 +88,6 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal:
 
 | No | Nama Lengkap | NIM | Peran |
 |----|--------------|-----|-------|
-| 1  | [Isi Nama Anggota 1] | [Isi NIM Anggota 1] | [Ketua / Backend] |
-| 2  | [Isi Nama Anggota 2] | [Isi NIM Anggota 2] | [Frontend / UI] |
-| 3  | [Isi Nama Anggota 3] | [Isi NIM Anggota 3] | [Database / Testing] |
+| 1  | Andreana Rahmawan | 10124186 | [Ketua / Backend] |
+| 2  | Mulla Shadra | [Isi NIM Anggota 2] | [Frontend / UI] |
+
