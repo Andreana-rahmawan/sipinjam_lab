@@ -59,7 +59,7 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal:
    DB_USERNAME=root
    DB_PASSWORD=
    ```
-   Pastikan database `sipinjam_lab` sudah dibuat di server MySQL Anda.
+   Pastikan database `sipinjam_lab` sudah dibuat di server MySQL Anda. Jika belum buat maka buat dulu database kosong dengan nama `sipinjam_lab` di Laragon\xampp.
 
 4. **Generate Application Key**
    ```bash
