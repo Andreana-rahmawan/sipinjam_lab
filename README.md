@@ -37,7 +37,7 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal:
 
 1. **Clone repositori & masuk ke direktori proyek**
    ```bash
-   git clone <url-repositori-anda> sipinjam-lab
+   git clone https://github.com/Andreana-rahmawan/sipinjam_lab.git
    cd sipinjam-lab
    ```
 
