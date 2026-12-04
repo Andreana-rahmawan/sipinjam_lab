@@ -128,3 +128,14 @@ Gunakan akun berikut untuk masuk ke dalam sistem setelah menjalankan `php artisa
 
 - **Email:** `admin@lab.ac.id`
 - **Password:** `password123`
+
+
+## Kontribusi
+
+| Bidang | Andreana rahmawan | Mulla Shadra |
+|---|---|---|
+| Autentikasi & Layout | `AuthController`, middleware `auth`, proteksi rute, dan sesi login/logout | Layout utama (`layouts/app.blade.php`), navigasi/sidebar, dan tampilan `auth/login` |
+| Database & Seeder | Skema ERD, migrasi 3 tabel, relasi model Eloquent, dan `DatabaseSeeder` | Verifikasi integritas relasi tabel dan pengujian data awal melalui antarmuka |
+| Logika Backend | `PeminjamanController`: filter alat kondisi Baik, pemotongan stok saat pinjam dengan `DB::transaction`, dan pemulihan stok saat kembali | `KategoriAlatController`, `AlatController`, `DashboardController`: proteksi hapus kategori, validasi stok total vs stok dipinjam, dan kueri statistik |
+| Tampilan (Blade/ Bootstrap) | View `peminjaman/*`: form transaksi dan daftar status pengembalian | View `dashboard`, `kategori/*`, dan `alat/*`: monitoring stok menipis dan manajemen master alat |
+| Dokumentasi & Pengujian | Panduan instalasi (`README.md`), `.env.example` & zona waktu, dan penjelasan arsitektur | Pengujian fungsional (PHPUnit & black-box), pengambilan screenshot, dan penyusunan laporan |
