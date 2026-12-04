@@ -45,7 +45,7 @@
                     </select>
                 </div>
                 <div class="col-12 col-md-3 d-flex gap-2 justify-content-md-end">
-                    <button type="submit" class="btn btn-outline-secondary btn-sm px-3">Filter</button>
+                    <button type="submit" class="btn btn-outline-secondary btn-sm px-3">Cari</button>
                     @if ($search !== '' || $kategoriId !== null || $kondisi !== '')
                         <a href="{{ route('alat.index') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
                     @endif

@@ -35,7 +35,7 @@
                     </select>
                 </div>
                 <div class="col-6 col-md-4 d-flex gap-2 justify-content-end">
-                    <button type="submit" class="btn btn-outline-secondary btn-sm px-3">Filter</button>
+                    <button type="submit" class="btn btn-outline-secondary btn-sm px-3">Cari</button>
                     @if ($search !== '' || $status !== '')
                         <a href="{{ route('peminjaman.index') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
                     @endif
