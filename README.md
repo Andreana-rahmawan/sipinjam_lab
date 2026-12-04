@@ -54,33 +54,28 @@ Pastikan lingkungan lokal Anda (baik menggunakan **Laragon** maupun **XAMPP**) t
 
 ## Panduan Instalasi & Menjalankan Aplikasi
 
-Aplikasi ini dapat dijalankan menggunakan **Laragon** maupun **XAMPP** (pastikan versi PHP yang aktif adalah **PHP 8.3+**). Ikuti langkah-langkah berikut secara berurutan:
+Ikuti langkah-langkah berikut secara berurutan dari awal hingga akhir:
 
-### 1. Nyalakan Server Database (MySQL) & Siapkan Database
-- Buka **Laragon** (klik **Start All**) atau **XAMPP Control Panel** (klik **Start** pada modul **MySQL**).
-- Buka **phpMyAdmin** / HeidiSQL / terminal MySQL, lalu buat database kosong baru dengan nama:
-  `CREATE DATABASE sipinjam_lab;`
-
-### 2. Clone Repositori & Masuk ke Direktori Proyek
-Buka terminal (Terminal Laragon, Command Prompt, PowerShell, atau Git Bash), lalu jalankan perintah berikut:
+### 1. Clone Repositori & Masuk ke Direktori Proyek
+Buka terminal (Terminal Laragon, Command Prompt, PowerShell, atau Git Bash), lalu jalankan:
 - `git clone https://github.com/Andreana-rahmawan/sipinjam_lab.git`
-- `cd sipinjam_lab` *(sesuaikan dengan nama folder hasil clone pada komputer Anda)*
+- `cd sipinjam_lab`
 
-### 3. Install Dependensi PHP (Composer)
+### 2. Install Dependensi PHP (Composer)
 Jalankan perintah berikut untuk mengunduh seluruh library Laravel yang dibutuhkan:
 - `composer install`
 
 > **Catatan jika muncul error versi PHP (`Your lock file does not contain a compatible set of packages` / terdeteksi PHP 8.2):**
 > - **Pengguna Laragon:** Gunakan tombol **Terminal** langsung dari aplikasi Laragon, atau pastikan menu Laragon -> **PHP** sudah dipilih versi **8.3.x**.
-> - **Pengguna XAMPP / Multi-PHP di Windows:** Jalankan perintah dengan mengarahkan langsung ke folder PHP 8.3 Anda sebelum menjalankan `composer install` (contoh jalur default Laragon):
+> - **Pengguna XAMPP / Multi-PHP di Windows:** Arahkan terminal sementara ke folder PHP 8.3 sebelum menjalankan `composer install` (contoh jalur default Laragon):
 >   `set PATH=C:\laragon\bin\php\php-8.3.36-Win32-vs16-x64;%PATH%` lalu jalankan `composer install`.
 
-### 4. Salin dan Konfigurasi File Environment (`.env`)
-Salin file `.env.example` menjadi `.env` sesuai sistem operasi/terminal yang Anda gunakan:
+### 3. Salin dan Konfigurasi File Environment (`.env`)
+Salin file `.env.example` menjadi `.env` sesuai terminal yang Anda gunakan:
 - **Command Prompt (CMD) Windows:** `copy .env.example .env`
 - **PowerShell, Git Bash, Terminal Laragon, Linux, atau macOS:** `cp .env.example .env`
 
-Buka file `.env` yang baru dibuat dan pastikan konfigurasi database sesuai dengan pengaturan MySQL di Laragon/XAMPP Anda (secara default sudah dikonfigurasi untuk Laragon/XAMPP tanpa password):
+Buka file `.env` yang baru dibuat dan pastikan konfigurasi database sesuai dengan pengaturan MySQL di Laragon/XAMPP Anda:
 - `DB_CONNECTION=mysql`
 - `DB_HOST=127.0.0.1`
 - `DB_PORT=3306`
@@ -88,14 +83,16 @@ Buka file `.env` yang baru dibuat dan pastikan konfigurasi database sesuai denga
 - `DB_USERNAME=root`
 - `DB_PASSWORD=`
 
-### 5. Generate Application Key
+### 4. Generate Application Key
 - `php artisan key:generate`
 
-### 6. Jalankan Migrasi & Database Seeder
-Perintah ini akan membuat seluruh struktur tabel sekaligus mengisi data awal (akun petugas, kategori alat, data alat, dan contoh transaksi):
-- `php artisan migrate --seed`
+### 5. Buat Database & Jalankan Migrasi Seeder
+- Nyalakan layanan **MySQL** melalui **Laragon** (**Start All**) atau **XAMPP Control Panel** (**Start** pada MySQL).
+- Buka **phpMyAdmin** / HeidiSQL, lalu buat database kosong baru bernama **`sipinjam_lab`**.
+- Kembali ke terminal dan jalankan perintah berikut untuk membuat tabel sekaligus mengisi data awal:
+  `php artisan migrate --seed`
 
-### 7. Jalankan Server Pengembangan
+### 6. Jalankan Server Pengembangan
 - `php artisan serve`
 - Buka browser dan akses aplikasi pada alamat: **`http://127.0.0.1:8000`**
 
