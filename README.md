@@ -50,6 +50,8 @@ Pastikan lingkungan lokal Anda (baik menggunakan **Laragon** maupun **XAMPP**) t
 - **MySQL / MariaDB**
 - **Git**
 
+**Belum terinstal PHP 8.3 di Windows?** Anda dapat menginstalnya langsung melalui Terminal VS Code / PowerShell dengan perintah:
+`winget install PHP.PHP.8.3` *(tutup dan buka kembali terminal setelah instalasi selesai, lalu cek dengan `php -v`)*.
 ---
 
 ## Panduan Instalasi & Menjalankan Aplikasi
