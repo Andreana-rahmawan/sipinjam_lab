@@ -8,8 +8,8 @@
 
 | No | Nama Lengkap | NIM | Kelas |
 | :--- | :--- | :--- | :--- |
-| 1 | [Isi Nama Anggota 1] | [Isi NIM 1] | [Isi Kelas] |
-| 2 | [Isi Nama Anggota 2] | [Isi NIM 2] | [Isi Kelas] |
+| 1 | Andreana rahmawan | 10124186 | IF 5 |
+| 2 | Mulla Shadra | 10124179 | IF 5 |
 
 ---
 
@@ -44,14 +44,29 @@
 
 > **PENTING:** Aplikasi ini dibangun menggunakan **Laravel 13** yang secara mutlak **mewajibkan PHP versi 8.3 atau lebih baru (`PHP >= 8.3`)**. Instalasi (`composer install`) akan gagal apabila dijalankan menggunakan PHP 8.2 ke bawah.
 
-Pastikan lingkungan lokal Anda (baik menggunakan **Laragon** maupun **XAMPP**) telah memenuhi spesifikasi berikut sebelum memulai instalasi:
-- **PHP >= 8.3** (ekstensi standar Laravel aktif: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`)
+Pastikan lingkungan lokal Anda telah memenuhi spesifikasi berikut sebelum memulai instalasi:
+- **PHP >= 8.3** dengan ekstensi standar aktif (`pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`)
 - **Composer** (versi 2.x)
 - **MySQL / MariaDB**
 - **Git**
 
-**Belum terinstal PHP 8.3 di Windows?** Anda dapat menginstalnya langsung melalui Terminal VS Code / Command Prompt dengan perintah:
-`winget install PHP.PHP.8.3` *(tutup dan buka kembali terminal setelah instalasi selesai, lalu cek dengan `php -v`)*.
+**Belum terinstal PHP 8.3?** Pilih salah satu metode instalasi berikut (ekstensi Laravel otomatis aktif tanpa perlu mengedit `php.ini` dari awal):
+
+1. **Menggunakan Laragon (Paling Direkomendasikan):**
+   - Jika belum memiliki Laragon, unduh dan instal **Laragon Full** dari situs resmi [laragon.org](https://laragon.org/download/).
+   - Jika sudah terinstal Laragon tetapi versi PHP-nya masih di bawah 8.3:
+     1. Unduh arsip **PHP 8.3 (VS16 x64 Thread Safe)** dalam format `.zip` dari [windows.php.net/download](https://windows.php.net/download/).
+     2. Ekstrak folder ZIP tersebut ke direktori baru di dalam `C:\laragon\bin\php\` (contoh: `C:\laragon\bin\php\php-8.3.x-Win32-vs16-x64`).
+     3. Buka aplikasi Laragon, klik **Menu (ikon gerigi)** -> **PHP** -> **Version**, lalu pilih versi **php-8.3.x** yang baru diekstrak.
+     4. Klik tombol **Terminal** pada Laragon dan ketik `php -v` untuk memastikan versi sudah berubah menjadi **PHP 8.3.x**.
+
+2. **Menggunakan XAMPP:**
+   - **Opsi A (Instal XAMPP Baru):** Unduh installer **XAMPP dengan PHP 8.3+** dari [apachefriends.org](https://www.apachefriends.org/download.html), lalu instal ke folder baru (misalnya `C:\xampp83` atau `D:\xampp83`) agar tidak menimpa XAMPP lama.
+   - **Opsi B (Menambahkan PHP 8.3 ke XAMPP Lama):**
+     1. Unduh arsip **PHP 8.3 (VS16 x64 Thread Safe)** dalam format `.zip` dari [windows.php.net/download](https://windows.php.net/download/).
+     2. Ekstrak seluruh isi ZIP ke folder baru di dalam direktori XAMPP, misalnya `C:\xampp\php83` (atau `D:\xampp\php83`).
+     3. Salin file `php.ini` dari folder `php` lama (`C:\xampp\php\php.ini`) ke dalam folder `php83` baru (`C:\xampp\php83\php.ini`).
+     4. Buka `php.ini` yang baru disalin, cari baris `extension_dir =`, dan ubah lokasinya mengarah ke folder `ext` yang baru (contoh: `extension_dir = "C:\xampp\php83\ext"`).
 
 ---
 
@@ -69,16 +84,16 @@ Jalankan perintah berikut untuk mengunduh seluruh library Laravel yang dibutuhka
 - `composer install`
 
 > **Catatan jika muncul error versi PHP (`Your lock file does not contain a compatible set of packages` / terdeteksi PHP 8.2):**
-> Hal ini terjadi apabila komputer memiliki lebih dari satu versi PHP (misalnya XAMPP PHP 8.2 dan Laragon/Winget PHP 8.3) sehingga terminal tetap memprioritaskan PHP 8.2.
+> Hal ini terjadi apabila komputer memiliki lebih dari satu versi PHP (misalnya XAMPP PHP 8.2 lama dan Laragon/XAMPP PHP 8.3) sehingga terminal tetap memprioritaskan PHP 8.2.
 > - **Pengguna Laragon:**
->   1. Buka terminal langsung dari tombol **Terminal** di aplikasi Laragon (bukan CMD biasa), **atau**
+>   1. Gunakan tombol **Terminal** langsung dari aplikasi Laragon, **atau**
 >   2. Jika menggunakan CMD/Terminal VS Code dan versi PHP masih terdeteksi 8.2 meskipun di menu Laragon sudah dipilih 8.3, jalankan perintah otomatis berikut di Command Prompt (CMD) untuk mengarahkan terminal ke PHP 8.3 milik Laragon:
 >      `for /f "delims=" %i in ('dir /s /b "C:\laragon\bin\php\php-8.3*\php.exe"') do set PATH=%~dpi;%PATH%`
-> - **Pengguna XAMPP / Multi-PHP di Windows (Setelah install PHP 8.3 via `winget`):**
->   Jalankan perintah otomatis berikut di Command Prompt (CMD) agar terminal langsung menggunakan PHP 8.3 tanpa perlu mencari lokasi foldernya secara manual:
->   `for /f "delims=" %i in ('dir /s /b "%LOCALAPPDATA%\Microsoft\WinGet\Packages\*php.exe"') do set PATH=%~dpi;%PATH%`
+> - **Pengguna XAMPP (Multi-PHP / Multi-XAMPP di Windows):**
+>   Arahkan sesi terminal ke folder PHP 8.3 yang baru (sesuaikan drive `C:` atau `D:` dan nama foldernya):
+>   `set PATH=C:\xampp\php83;%PATH%` *(atau `set PATH=C:\xampp83\php;%PATH%`)*
 >
-> *Setelah menjalankan salah satu perintah di atas, verifikasi dengan mengetik `php -v` (pastikan tampil `PHP 8.3.x`), lalu lanjutkan menjalankan `composer install`.*
+> *Setelah mengarahkan PATH, cek kembali dengan `php -v` (pastikan tampil `PHP 8.3.x`), lalu lanjutkan menjalankan `composer install`.*
 
 ### 3. Salin dan Konfigurasi File Environment (`.env`)
 Salin file `.env.example` menjadi `.env` sesuai terminal yang Anda gunakan:
@@ -97,8 +112,7 @@ Buka file `.env` yang baru dibuat dan pastikan konfigurasi database sesuai denga
 - `php artisan key:generate`
 
 ### 5. Buat Database & Jalankan Migrasi Seeder
-- Nyalakan layanan **MySQL** melalui **Laragon** (**Start All**) atau **XAMPP Control Panel** (**Start** pada MySQL).
-- Buka **phpMyAdmin** / HeidiSQL, lalu buat database kosong baru bernama **`sipinjam_lab`**.
+- **WAJIB:** Nyalakan layanan **MySQL** melalui **Laragon** (**Start All**) atau **XAMPP Control Panel** (**Start** pada MySQL), lalu buka **phpMyAdmin** / HeidiSQL dan buat database kosong baru bernama **`sipinjam_lab`**.
 - Kembali ke terminal dan jalankan perintah berikut untuk membuat tabel sekaligus mengisi data awal:
   `php artisan migrate --seed`
 
