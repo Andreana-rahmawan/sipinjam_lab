@@ -50,8 +50,9 @@ Pastikan lingkungan lokal Anda (baik menggunakan **Laragon** maupun **XAMPP**) t
 - **MySQL / MariaDB**
 - **Git**
 
-**Belum terinstal PHP 8.3 di Windows?** Anda dapat menginstalnya langsung melalui Terminal VS Code / PowerShell dengan perintah:
+**Belum terinstal PHP 8.3 di Windows?** Anda dapat menginstalnya langsung melalui Terminal VS Code / Command Prompt dengan perintah:
 `winget install PHP.PHP.8.3` *(tutup dan buka kembali terminal setelah instalasi selesai, lalu cek dengan `php -v`)*.
+
 ---
 
 ## Panduan Instalasi & Menjalankan Aplikasi
@@ -68,9 +69,16 @@ Jalankan perintah berikut untuk mengunduh seluruh library Laravel yang dibutuhka
 - `composer install`
 
 > **Catatan jika muncul error versi PHP (`Your lock file does not contain a compatible set of packages` / terdeteksi PHP 8.2):**
-> - **Pengguna Laragon:** Gunakan tombol **Terminal** langsung dari aplikasi Laragon, atau pastikan menu Laragon -> **PHP** sudah dipilih versi **8.3.x**.
-> - **Pengguna XAMPP / Multi-PHP di Windows:** Arahkan terminal sementara ke folder PHP 8.3 sebelum menjalankan `composer install` (contoh jalur default Laragon):
->   `set PATH=C:\laragon\bin\php\php-8.3.36-Win32-vs16-x64;%PATH%` lalu jalankan `composer install`.
+> Hal ini terjadi apabila komputer memiliki lebih dari satu versi PHP (misalnya XAMPP PHP 8.2 dan Laragon/Winget PHP 8.3) sehingga terminal tetap memprioritaskan PHP 8.2.
+> - **Pengguna Laragon:**
+>   1. Buka terminal langsung dari tombol **Terminal** di aplikasi Laragon (bukan CMD biasa), **atau**
+>   2. Jika menggunakan CMD/Terminal VS Code dan versi PHP masih terdeteksi 8.2 meskipun di menu Laragon sudah dipilih 8.3, jalankan perintah otomatis berikut di Command Prompt (CMD) untuk mengarahkan terminal ke PHP 8.3 milik Laragon:
+>      `for /f "delims=" %i in ('dir /s /b "C:\laragon\bin\php\php-8.3*\php.exe"') do set PATH=%~dpi;%PATH%`
+> - **Pengguna XAMPP / Multi-PHP di Windows (Setelah install PHP 8.3 via `winget`):**
+>   Jalankan perintah otomatis berikut di Command Prompt (CMD) agar terminal langsung menggunakan PHP 8.3 tanpa perlu mencari lokasi foldernya secara manual:
+>   `for /f "delims=" %i in ('dir /s /b "%LOCALAPPDATA%\Microsoft\WinGet\Packages\*php.exe"') do set PATH=%~dpi;%PATH%`
+>
+> *Setelah menjalankan salah satu perintah di atas, verifikasi dengan mengetik `php -v` (pastikan tampil `PHP 8.3.x`), lalu lanjutkan menjalankan `composer install`.*
 
 ### 3. Salin dan Konfigurasi File Environment (`.env`)
 Salin file `.env.example` menjadi `.env` sesuai terminal yang Anda gunakan:
